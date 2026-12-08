@@ -1,0 +1,241 @@
+/* FAVRIN_124 · Pezzo A · veste grafica delle quattro schede dell'87.
+   Si aggiunge a libreria.css (FAVRIN_72), che non si modifica. */
+
+/* La foto di apertura è una tavola, con la didascalia a margine. */
+.hero.light.media-after .hero-inner {
+  gap: clamp(24px, 3.2vw, 48px);
+  min-height: 0;
+  padding-block: clamp(28px, 4vw, 58px);
+}
+
+.hero.light.media-after h1 {
+  font-size: clamp(32px, 3.55vw, 50px);
+  text-wrap: balance;
+}
+
+.hero.light .hero-media,
+.hero.light .hero-media.cutout {
+  border: 1px solid var(--steel-300);
+  background: linear-gradient(var(--studio-top), var(--studio-bottom));
+  box-shadow: var(--shadow-sm);
+}
+
+.hero.light .hero-media img,
+.hero.light.media-after .hero-media img,
+.hero.light .hero-media.cutout img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: 0;
+}
+
+.hero.light .hero-media figcaption {
+  position: static;
+  padding: 13px 16px 14px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+}
+
+.hero.light .hero-media figcaption b {
+  color: var(--accent-ink);
+}
+
+@media (min-width: 961px) {
+  .hero.light.media-after .hero-inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* Tavole fotografiche con proporzioni distinte per orizzontali e verticali. */
+.fig-grid {
+  gap: clamp(12px, 1.65vw, 22px);
+  margin-block: 24px 12px;
+}
+
+.fig-grid .media {
+  background: var(--steel-50);
+}
+
+.fig-grid .media img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+
+.fig-grid figcaption {
+  margin-top: 0;
+  flex: 1;
+  color: var(--ink-2);
+}
+
+.fig-grid figcaption .n {
+  color: var(--accent-ink);
+}
+
+@media (min-width: 961px) {
+  .fig-grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fig-grid.three:has(> figure:last-child img[height="2133"]) {
+    grid-template-columns: minmax(0, 16fr) minmax(0, 16fr) minmax(0, 9fr);
+  }
+
+  .fig-grid.three:has(> figure:nth-child(2) img[height="2133"]) {
+    grid-template-columns: minmax(0, 16fr) repeat(2, minmax(0, 9fr));
+  }
+
+  .fig-grid.three .media:has(img[height="2133"]) {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (max-width: 640px) {
+  .fig-grid .media {
+    aspect-ratio: auto;
+  }
+
+  .fig-grid .media img {
+    position: static;
+    height: auto;
+  }
+}
+
+/* Righe delle schede tecniche. */
+#scheda-tecnica .panel {
+  padding: 0;
+  border-top: 3px solid var(--steel-700);
+}
+
+#scheda-tecnica .ticks {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#scheda-tecnica .ticks li {
+  padding: 12px 16px 12px 42px;
+}
+
+#scheda-tecnica .ticks li + li {
+  border-top: 1px solid var(--line);
+}
+
+#scheda-tecnica .ticks li:nth-child(even) {
+  background: var(--steel-25);
+}
+
+#scheda-tecnica .ticks li::before {
+  left: 18px;
+  top: 21px;
+}
+
+#scheda-tecnica .specs {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+#scheda-tecnica .specs dt,
+#scheda-tecnica .specs dd {
+  padding: 13px clamp(14px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+
+#scheda-tecnica .specs dt {
+  background: var(--steel-50);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+#scheda-tecnica .specs dd {
+  font-family: var(--f-body);
+  font-size: 15px;
+}
+
+#scheda-tecnica .specs dt:last-of-type,
+#scheda-tecnica .specs dd:last-of-type {
+  border-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  #scheda-tecnica .specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #scheda-tecnica .specs dt {
+    padding-block: 10px 0;
+    border: 0;
+    background: #fff;
+  }
+
+  #scheda-tecnica .specs dd {
+    padding-block: 4px 11px;
+  }
+}
+
+/* Indice: apertura compatta, griglia e rimandi allineati. */
+.hero.light:not(:has(.hero-media)) {
+  background: linear-gradient(120deg, var(--steel-50), var(--steel-100));
+}
+
+.hero.light:not(:has(.hero-media)) .hero-inner {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+
+.hero.light:not(:has(.hero-media)) .hero-copy {
+  max-width: 52rem;
+}
+
+#schede .case-card {
+  padding: clamp(16px, 2.2vw, 30px);
+  gap: 14px;
+  border-left: 1px solid var(--line);
+  border-top: 3px solid var(--steel-700);
+  box-shadow: var(--shadow-sm);
+}
+
+#schede .case-card:focus-within {
+  border-top-color: var(--accent);
+}
+
+#schede .case-meta {
+  align-self: stretch;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+#schede .case-card h3 {
+  font-size: clamp(20px, 2vw, 27px);
+}
+
+#schede .case-card .more {
+  align-self: flex-start;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border: 1px solid var(--steel-300);
+  border-radius: var(--radius);
+  color: var(--accent-ink);
+}
+
+#schede .case-card .more:hover {
+  background: var(--accent-soft);
+  text-decoration: underline;
+}
+
+.toc a .n {
+  color: var(--muted);
+}
+
+.topbar :focus-visible,
+.crumbs :focus-visible,
+.cta-band :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--accent-bright);
+}
+
+@media (max-width: 1100px) {
+  .toc a:focus-visible {
+    outline-offset: -3px;
+  }
+}
