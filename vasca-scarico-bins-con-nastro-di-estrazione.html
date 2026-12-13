@@ -17,11 +17,12 @@
 <!-- SEGNAPOSTO: l'indirizzo di og:image e di "image" nel JSON-LD e' inventato; va sostituito con l'indirizzo vero della foto dopo il caricamento sul sito -->
 <meta property="og:image" content="https://www.favrinsrl.com/img/vsb_tre_quarti_1600.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2311161b'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' text-anchor='middle' fill='%23ffffff'%3EF%3C/text%3E%3Crect x='6' y='26' width='20' height='2' fill='%23f4b400'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/libreria.css">
-<link rel="stylesheet" href="assets/schede87.css">
+<link rel="stylesheet" href="assets/disegno.css">
+<link rel="stylesheet" href="assets/segni_di_lavoro.css">
+<link rel="stylesheet" href="assets/landing.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<script src="assets/anteprima.js" defer></script>
+<script src="assets/landing.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,25 +71,25 @@
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 
 <!-- 1. FASCIA ANTEPRIMA (identica su tutte le pagine) -->
-<div class="preview-banner" role="note" aria-label="Avviso: anteprima non pubblicata">
+<div class="preview-banner" role="note" aria-label="Avviso: anteprima di lavoro">
   <div class="wrap pb-inner">
     <div class="pb-main">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5"/><path d="M12 17.5v.01"/></svg>
-      <span><strong>Anteprima di lavoro, non pubblicata.</strong> Bozza delle schede nuove del sito, da verificare con Favrin.</span>
+      <span><strong>Anteprima di lavoro.</strong> Bozza delle schede nuove del sito, da verificare con Favrin.</span>
     </div>
-    <div class="pb-meta">File locale, dicembre 2026. Non è online.</div>
+    <div class="pb-meta">Anteprima su GitHub Pages · dicembre 2026</div>
     <div class="pb-legend">
       <span><span class="tag tag-todo">da completare</span> dato che manca</span>
       <span><span class="tag tag-check">da confermare</span> da verificare con Favrin</span>
       <span><span class="tag tag-ph">segnaposto</span> elemento finto</span>
       <span><span class="tag tag-wip">in preparazione</span> pagina non ancora scritta</span>
     </div>
+    <div class="draft-flag" aria-hidden="true">Bozza · in revisione</div>
   </div>
 </div>
-<div class="draft-flag" aria-hidden="true">Bozza · non pubblicata</div>
 
 <!-- 2. INTESTAZIONE E MENU (come il sito vero) -->
-<header>
+<header class="site-header">
   <div class="topbar">
     <div class="wrap">
       <span>Tel. <a href="tel:+390423980334">+39 0423 980334</a> · <a href="mailto:commerciale@favrinsrl.it">commerciale@favrinsrl.it</a> <span class="tag tag-check">e-mail da confermare</span></span>
@@ -136,143 +137,142 @@
   </div>
 </nav>
 
-<!-- 01 APERTURA -->
-<section class="hero light media-after" id="apertura" aria-labelledby="h1">
+<main id="contenuto" tabindex="-1">
+<section class="hero" id="apertura" aria-labelledby="h1">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">Prodotti · Macchine ortofrutta · Fase di ricezione</p>
-      <h1 id="h1">Vasca scarico bins con nastro di estrazione</h1>
-      <p class="lead">La vasca scarico bins riceve il prodotto rovesciato dai bins direttamente in acqua: l'acqua attutisce la caduta. Un nastro di estrazione solleva il prodotto dalla vasca e lo porta alla macchina successiva della linea.</p>
-      <ul class="chips" aria-label="In sintesi">
-        <li class="chip">Acciaio inox AISI 304</li>
-        <li class="chip">Nastro modulare forato</li>
-        <li class="chip">Velocità regolabile</li>
-      </ul>
-      <div class="btns">
-        <a class="btn btn-primary" href="#contatti">Chiedete un'offerta <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-        <a class="btn btn-ghost" href="#scheda-tecnica">Scheda tecnica</a>
+      <div class="hero-title">
+        <p class="eyebrow">Prodotti · Macchine ortofrutta · Fase di ricezione</p>
+        <h1 id="h1">Vasca scarico bins con nastro di estrazione</h1>
+      </div>
+      <div class="hero-actions">
+        <p class="lead">La vasca scarico bins riceve il prodotto rovesciato dai bins direttamente in acqua: l'acqua attutisce la caduta. Un nastro di estrazione solleva il prodotto dalla vasca e lo porta alla macchina successiva della linea.</p>
+        <ul class="hero-summary" aria-label="In sintesi">
+          <li>Acciaio inox AISI 304</li>
+          <li>Nastro modulare forato</li>
+          <li>Velocità regolabile</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-primary" href="#contatti">Chiedete un'offerta <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn btn-ghost" href="#scheda-tecnica">Scheda tecnica</a>
+        </div>
       </div>
     </div>
-    <figure class="hero-media cutout">
-      <img src="img/vsb_tre_quarti_studio_1600.webp" srcset="img/vsb_tre_quarti_studio_800.webp 800w, img/vsb_tre_quarti_studio_1600.webp 1600w" sizes="(max-width: 960px) 100vw, 45vw" width="1600" height="1200" alt="Vasca scarico bins in acciaio inox con nastro di estrazione inclinato, vista di tre quarti: quadro elettrico, tubazioni e pompa di ricircolo" fetchpriority="high" decoding="async">
-      <figcaption><b>Vasca scarico bins</b>Macchina intera di tre quarti, quadro e pompa.</figcaption>
+    <figure class="hero-media">
+      <div class="hero-stage"><img src="img/vsb_tre_quarti_studio_1600.webp" srcset="img/vsb_tre_quarti_studio_800.webp 800w, img/vsb_tre_quarti_studio_1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="1200" alt="Vasca scarico bins in acciaio inox con nastro di estrazione inclinato, vista di tre quarti: quadro elettrico, tubazioni e pompa di ricircolo" fetchpriority="high" decoding="async"></div>
+      <figcaption class="cartiglio"><b>Vasca scarico bins</b><span>Macchina intera di tre quarti, quadro e pompa.</span></figcaption>
     </figure>
   </div>
 </section>
 
-<!-- CORPO: sommario laterale + contenuto -->
-<div class="wrap page">
-  <aside class="toc" aria-label="In questa pagina">
-    <p class="toc-title">In questa pagina</p>
-    <ul>
-      <li><a href="#descrizione"><span class="n">02</span>Descrizione</a></li>
-      <li><a href="#foto"><span class="n">03</span>Foto</a></li>
-      <li><a href="#scheda-tecnica"><span class="n">04</span>Scheda tecnica</a></li>
-    </ul>
-    <a class="toc-cta" href="#contatti">Chiedete un'offerta</a>
-  </aside>
+<section class="section" id="descrizione" aria-labelledby="h-descrizione">
+  <div class="wrap section-split">
+    <div class="sec-head group-head">
+      <p class="kicker">Macchina</p>
+      <h2 id="h-descrizione">Descrizione</h2>
+    </div>
+    <div class="prose">
+      <p>È costruita in acciaio inox AISI 304. I profili interni, che si possono togliere, guidano il prodotto verso il nastro. Il nastro è modulare e forato, con listelli: mentre il prodotto sale, acqua e sporco scolano. La velocità del nastro è regolabile.</p>
+      <p>Il fondo sagomato raccoglie lo sporco verso la valvola di scarico a ghigliottina, e un chiusino permette di lavare il fondo. A richiesta, una pompa di ricircolo con filtro a cartuccia alimenta i getti posteriori, che spingono il prodotto verso il nastro.</p>
+    </div>
+  </div>
+</section>
 
-  <main id="contenuto" class="page-main">
+<section class="section dark" id="foto" aria-labelledby="h-foto">
+  <div class="wrap">
+    <div class="sec-head group-head">
+      <p class="kicker">Galleria</p>
+      <h2 id="h-foto">Foto</h2>
+    </div>
+    <div class="photo-grid gallery-bins">
+      <figure class="figure">
+        <div class="media"><img src="img/vsb_fianco_ritocco_1600.webp" srcset="img/vsb_fianco_ritocco_800.webp 800w, img/vsb_fianco_ritocco_1600.webp 1600w" sizes="(max-width: 900px) 46vw, 25vw" width="1600" height="1200" alt="Vasca scarico bins vista di fianco, con il fondo sagomato sul telaio e il nastro di estrazione modulare che sale verso lo scarico" loading="lazy" decoding="async"></div>
+        <figcaption class="cartiglio"><b>A</b><span>Fianco, nastro di estrazione in salita.</span></figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="media"><img src="img/vsb_alto_ritocco_1600.webp" srcset="img/vsb_alto_ritocco_800.webp 800w, img/vsb_alto_ritocco_1600.webp 1600w" sizes="(max-width: 900px) 46vw, 25vw" width="1600" height="1200" alt="Vasca scarico bins vista dall&#x27;alto: vasca in acciaio inox, profili interni forati e nastro modulare forato con listelli" loading="lazy" decoding="async"></div>
+        <figcaption class="cartiglio"><b>B</b><span>Dall'alto: vasca, profili, nastro forato.</span></figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="media"><img src="img/vsb_tre_quarti_2_studio_1600.webp" srcset="img/vsb_tre_quarti_2_studio_800.webp 800w, img/vsb_tre_quarti_2_studio_1600.webp 1600w" sizes="(max-width: 900px) 46vw, 25vw" width="1600" height="1200" alt="Vasca scarico bins vista di tre quarti dal lato delle tubazioni, con il quadro elettrico e il nastro di estrazione sullo sfondo" loading="lazy" decoding="async"></div>
+        <figcaption class="cartiglio"><b>C</b><span>Altro tre quarti.</span></figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="media"><img src="img/vsb_tubazioni_ritocco_1600.webp" srcset="img/vsb_tubazioni_ritocco_800.webp 600w, img/vsb_tubazioni_ritocco_1600.webp 1200w" sizes="(max-width: 900px) 46vw, 25vw" width="1200" height="1600" alt="Dettaglio delle tubazioni in acciaio inox della vasca scarico bins, con le valvole a sfera di regolazione" loading="lazy" decoding="async"></div>
+        <figcaption class="cartiglio"><b>D</b><span>Dettaglio tubazioni e regolazione.</span></figcaption>
+      </figure>
+    </div>
+    <p class="table-note">Foto fatte nel piazzale: prima di pubblicare lo sfondo va ripulito. <span class="tag tag-check">foto da confermare</span></p>
+  </div>
+</section>
 
-    <section class="section" id="descrizione" aria-labelledby="h-descrizione">
-      <div class="sec-head">
-        <p class="kicker"><span class="num">02</span><span class="rule" aria-hidden="true"></span>Macchina</p>
-        <h2 id="h-descrizione">Descrizione</h2>
-      </div>
-      <div class="prose">
-        <p>È costruita in acciaio inox AISI 304. I profili interni, che si possono togliere, guidano il prodotto verso il nastro. Il nastro è modulare e forato, con listelli: mentre il prodotto sale, acqua e sporco scolano. La velocità del nastro è regolabile.</p>
-        <p>Il fondo sagomato raccoglie lo sporco verso la valvola di scarico a ghigliottina, e un chiusino permette di lavare il fondo. A richiesta, una pompa di ricircolo con filtro a cartuccia alimenta i getti posteriori, che spingono il prodotto verso il nastro.</p>
-      </div>
-    </section>
-
-    <section class="section" id="foto" aria-labelledby="h-foto">
-      <div class="sec-head">
-        <p class="kicker"><span class="num">03</span><span class="rule" aria-hidden="true"></span>Galleria</p>
-        <h2 id="h-foto">Foto</h2>
-      </div>
-      <div class="fig-grid">
-        <figure>
-          <div class="media"><img src="img/vsb_fianco_1600.jpg" srcset="img/vsb_fianco_800.jpg 800w, img/vsb_fianco_1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 420px" width="1600" height="1200" alt="Vasca scarico bins vista di fianco, con il fondo sagomato sul telaio e il nastro di estrazione modulare che sale verso lo scarico" loading="lazy" decoding="async"></div>
-          <figcaption><span class="n">A</span>Fianco, nastro di estrazione in salita.</figcaption>
-        </figure>
-        <figure>
-          <div class="media"><img src="img/vsb_alto_1600.jpg" srcset="img/vsb_alto_800.jpg 800w, img/vsb_alto_1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 420px" width="1600" height="1200" alt="Vasca scarico bins vista dall&#x27;alto: vasca in acciaio inox, profili interni forati e nastro modulare forato con listelli" loading="lazy" decoding="async"></div>
-          <figcaption><span class="n">B</span>Dall'alto: vasca, profili, nastro forato.</figcaption>
-        </figure>
-        <figure>
-          <div class="media"><img src="img/vsb_tre_quarti_2_studio_1600.webp" srcset="img/vsb_tre_quarti_2_studio_800.webp 800w, img/vsb_tre_quarti_2_studio_1600.webp 1600w" sizes="(max-width: 700px) 100vw, 420px" width="1600" height="1200" alt="Vasca scarico bins vista di tre quarti dal lato delle tubazioni, con il quadro elettrico e il nastro di estrazione sullo sfondo" loading="lazy" decoding="async"></div>
-          <figcaption><span class="n">C</span>Altro tre quarti.</figcaption>
-        </figure>
-        <figure>
-          <div class="media"><img src="img/vsb_tubazioni_1600.jpg" srcset="img/vsb_tubazioni_800.jpg 800w, img/vsb_tubazioni_1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 420px" width="1600" height="2133" alt="Dettaglio delle tubazioni in acciaio inox della vasca scarico bins, con le valvole a sfera di regolazione" loading="lazy" decoding="async"></div>
-          <figcaption><span class="n">D</span>Dettaglio tubazioni e regolazione.</figcaption>
-        </figure>
-      </div>
-      <p class="table-note">Foto fatte nel piazzale: prima di pubblicare lo sfondo va ripulito. <span class="tag tag-check">foto da confermare</span></p>
-    </section>
-
-    <section class="section" id="scheda-tecnica" aria-labelledby="h-scheda-tecnica">
-      <div class="sec-head">
-        <p class="kicker"><span class="num">04</span><span class="rule" aria-hidden="true"></span>Dati</p>
-        <h2 id="h-scheda-tecnica">Scheda tecnica</h2>
-      </div>
-      <div class="panel">
-        <ul class="ticks">
-          <li>Vasca: 2000 x 1500 mm, altezza 1500 mm</li>
-          <li>Nastro modulare con apertura del 46% e listelli da 50 mm</li>
-          <li>Motore nastro: 0,75 kW con variatore</li>
-          <li>Pompa di ricircolo: 2,2 kW (a richiesta)</li>
-          <li>Valvola di scarico da 4"</li>
-          <li>Quadro elettrico con certificazione CE</li>
-        </ul>
-      </div>
+<section class="section section--steel" id="scheda-tecnica" aria-labelledby="h-scheda-tecnica">
+  <div class="wrap section-split">
+    <div class="sec-head group-head">
+      <p class="kicker">Dati</p>
+      <h2 id="h-scheda-tecnica">Scheda tecnica</h2>
+    </div>
+    <div class="spec-sheet">
+      <table class="spec-table" aria-labelledby="h-scheda-tecnica">
+        <tbody>
+          <tr><th scope="row">Vasca:</th><td>2000 x 1500 mm, altezza 1500 mm</td></tr>
+          <tr><td colspan="2">Nastro modulare con apertura del 46% e listelli da 50 mm</td></tr>
+          <tr><th scope="row">Motore nastro:</th><td>0,75 kW con variatore</td></tr>
+          <tr><th scope="row">Pompa di ricircolo:</th><td>2,2 kW (a richiesta)</td></tr>
+          <tr><td colspan="2">Valvola di scarico da 4"</td></tr>
+          <tr><td colspan="2">Quadro elettrico con certificazione CE</td></tr>
+        </tbody>
+      </table>
       <div class="note note-check"><b>Dati da confermare.</b> Dati presi da un'offerta: prima di pubblicarli li firma l'ufficio tecnico. <span class="tag tag-check">da confermare</span></div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <nav class="related" aria-labelledby="h-rel">
-      <h2 id="h-rel">Altre schede dell'anteprima</h2>
-      <ul class="related-list">
-        <li><a href="tunnel-lava-cassette-con-idropulitrice.html"><span class="kicker-sm">Macchina</span><b>Tunnel lava cassette con idropulitrice</b></a></li>
-        <li><a href="tunnel-di-raffreddamento-per-fragole.html"><span class="kicker-sm">Progetto</span><b>Tunnel di raffreddamento per fragole</b></a></li>
-        <li><a href="impianto-finocchio-e-cavolo-cappuccio.html"><span class="kicker-sm">Progetto</span><b>Impianto con vasca scarico bins, vasca di lavaggio e cernita manuale</b></a></li>
-      </ul>
-    </nav>
+<nav class="section related" aria-labelledby="h-rel">
+  <div class="wrap">
+    <h2 id="h-rel">Altre schede dell'anteprima</h2>
+    <ul class="related-list">
+      <li><a href="tunnel-lava-cassette-con-idropulitrice.html"><span class="kicker-sm">Macchina</span><b>Tunnel lava cassette con idropulitrice</b></a></li>
+      <li><a href="tunnel-di-raffreddamento-per-fragole.html"><span class="kicker-sm">Progetto</span><b>Tunnel di raffreddamento per fragole</b></a></li>
+      <li><a href="impianto-finocchio-e-cavolo-cappuccio.html"><span class="kicker-sm">Progetto</span><b>Impianto con vasca scarico bins, vasca di lavaggio e cernita manuale</b></a></li>
+    </ul>
+  </div>
+</nav>
 
-    <!-- note di revisione: non fanno parte della pagina pubblica -->
-    <details class="review">
-      <summary>Note di revisione (non fanno parte della pagina)</summary>
-      <div class="inner">
-        <div class="cols">
-          <div>
-            <h3>Fonti dei testi e dei numeri</h3>
-            <ul>
-              <li>Testo e scheda tecnica: <code>FAVRIN_87_Testi_per_il_sito.md</code>, voce 3, approvati da Roberto il 13/11/2026. Copiati parola per parola.</li>
-              <li>Numeri della scheda tecnica: offerta 432-25-R4, posizione C. 8964 (vedi <code>FAVRIN_87_Aggiornamenti_sito_materiali.md</code>, voce 3).</li>
-              <li>Foto: Drive di Favrin, cartella VS scarico bins, 22/11/2025; copie in <code>FAVRIN_87_aggiornamenti_sito\foto\03_vasca_scarico_bins</code>.</li>
-              <li>Title, description, testi alternativi, didascalie ed etichette: scritti il 7/12/2026, da approvare.</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Cosa manca prima di pubblicare</h3>
-            <ul>
-              <li>Sigla (VSB?) e nome definitivo.</li>
-              <li>Se è una taglia sola o una famiglia; pompa di serie o a richiesta.</li>
-              <li>Dati firmati dall'ufficio tecnico e scheda tecnica PDF.</li>
-              <li>Un video con il prodotto: quello che c'è è girato dal cliente, serve il suo permesso.</li>
-              <li>Indirizzo della pagina: slug pulito da chiedere a Treenet.</li>
-            </ul>
-          </div>
+<!-- note di revisione: non fanno parte della pagina pubblica -->
+<div class="wrap review-band">
+  <details class="review">
+    <summary>Note di revisione (non fanno parte della pagina)</summary>
+    <div class="inner">
+      <div class="cols">
+        <div>
+          <h3>Fonti dei testi e dei numeri</h3>
+          <ul>
+            <li>Testo e scheda tecnica: <code>FAVRIN_87_Testi_per_il_sito.md</code>, voce 3, approvati da Roberto il 13/11/2026. Copiati parola per parola.</li>
+            <li>Numeri della scheda tecnica: offerta 432-25-R4, posizione C. 8964 (vedi <code>FAVRIN_87_Aggiornamenti_sito_materiali.md</code>, voce 3).</li>
+            <li>Foto: Drive di Favrin, cartella VS scarico bins, 22/11/2025; copie in <code>FAVRIN_87_aggiornamenti_sito\foto\03_vasca_scarico_bins</code>.</li>
+            <li>Title, description, testi alternativi, didascalie ed etichette: scritti il 7/12/2026, da approvare.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cosa manca prima di pubblicare</h3>
+          <ul>
+            <li>Sigla (VSB?) e nome definitivo.</li>
+            <li>Se è una taglia sola o una famiglia; pompa di serie o a richiesta.</li>
+            <li>Dati firmati dall'ufficio tecnico e scheda tecnica PDF.</li>
+            <li>Un video con il prodotto: quello che c'è è girato dal cliente, serve il suo permesso.</li>
+            <li>Indirizzo della pagina: slug pulito da chiedere a Treenet.</li>
+          </ul>
         </div>
       </div>
-    </details>
-  </main>
+    </div>
+  </details>
 </div>
-
 <!-- FASCIA DI CONTATTO -->
-<section class="cta-band" id="contatti" aria-labelledby="h-cta">
+<section class="section cta-band dark" id="contatti" aria-labelledby="h-cta">
   <div class="wrap cta-inner">
     <div>
-      <p class="kicker"><span class="num">05</span><span class="rule" aria-hidden="true"></span>Contatti</p>
+      <p class="kicker">Contatti</p>
       <h2 id="h-cta">Chiedete un'offerta</h2>
       <p>Ricambi e assistenza tecnica direttamente dalla fabbrica, documentazione CE con ogni macchina.</p>
     </div>
@@ -282,6 +282,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER (come il sito vero) -->
 <footer class="footer">
@@ -315,6 +317,5 @@
   </div>
 </footer>
 
-<script src="assets/anteprima.js" defer></script>
 </body>
 </html>

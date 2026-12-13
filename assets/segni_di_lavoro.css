@@ -1,0 +1,47 @@
+/* Segni di lavoro dell'anteprima: fascia gialla, bollini, bollino "Bozza", nota "da confermare".
+   Presi da libreria.css del volume 72. Questo file non si modifica. */
+:root{
+  --sl-work:#f4b400; --sl-work-soft:#fff3cf; --sl-work-line:#b78300; --sl-work-ink:#523c00;
+  --sl-steel-50:#f4f6f8; --sl-steel-100:#eceff2; --sl-steel-500:#7b8794; --sl-steel-700:#3d4852;
+  --sl-graphite:#11161b;
+  --sl-sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sl-mono:Consolas,"Courier New",monospace;
+}
+.tag{display:inline-flex;align-items:center;gap:6px;max-width:100%;font:600 12px/1.3 var(--sl-sans);letter-spacing:.005em;padding:3px 9px 3px 8px;border-radius:12px;vertical-align:middle;text-align:left;white-space:normal;text-transform:none}
+.tag::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%}
+.tag-todo{background:var(--sl-work-soft);color:var(--sl-work-ink);border:1px solid var(--sl-work)}
+.tag-todo::before{background:var(--sl-work-line)}
+.tag-check{background:#fff;color:var(--sl-work-ink);border:1px dashed var(--sl-work-line)}
+.tag-check::before{border:1.5px solid var(--sl-work-line)}
+.tag-ph{background:repeating-linear-gradient(135deg,var(--sl-steel-100) 0 4px,#fff 4px 8px);color:var(--sl-steel-700);border:1px dashed var(--sl-steel-500)}
+.tag-ph::before{border-radius:1px;border:1.5px solid var(--sl-steel-500)}
+.tag-wip{background:var(--sl-steel-50);color:var(--sl-steel-700);border:1px dotted var(--sl-steel-500)}
+.tag-wip::before{border-radius:1px;background:var(--sl-steel-500)}
+
+.preview-banner{background:var(--sl-work);color:#1d1600;position:relative;z-index:70;font-family:var(--sl-sans)}
+.preview-banner::before{content:"";display:block;height:6px;background:repeating-linear-gradient(-45deg,#1d1600 0 10px,var(--sl-work) 10px 20px)}
+.pb-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:11px 32px 12px}
+.pb-main{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4}
+.pb-main svg{flex:0 0 auto;width:20px;height:20px;margin-top:1px;fill:none;stroke:#1d1600;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb-main strong{font-weight:800;font-size:16.5px}
+.pb-meta{font-size:13px}
+.pb-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;margin-left:auto}
+.pb-legend .tag-todo{border-color:var(--sl-work-line)}
+
+.draft-flag{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:9px;background:var(--sl-graphite);color:#fff;border:1px solid rgba(255,255,255,.16);font:600 11px/1 var(--sl-mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 13px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.draft-flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sl-work);box-shadow:0 0 0 3px rgba(244,180,0,.28)}
+
+.note-check{background:var(--sl-work-soft);border-left:3px solid var(--sl-work-line);color:var(--sl-work-ink);padding:14px 16px;font-size:15px;line-height:1.55}
+
+@media (max-width:640px){
+  .pb-inner{gap:6px 16px;padding:9px 16px 10px}
+  .pb-main{font-size:13.5px}
+  .pb-main strong{font-size:15px}
+  .pb-main svg{width:18px;height:18px}
+  .pb-meta{font-size:12px}
+  .pb-legend{margin-left:0;font-size:12px;gap:5px 12px}
+  .draft-flag{left:auto;right:10px;bottom:10px;font-size:9.5px;padding:7px 10px;pointer-events:none;opacity:.94}
+}
+@media print{
+  .preview-banner,.draft-flag{display:none!important}
+}
